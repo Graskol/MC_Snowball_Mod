@@ -1,0 +1,22 @@
+{
+  "itemGroup.snowballarena": "空岛雪球大作战",
+  "key.categories.snowballarena": "空岛雪球大作战",
+  "key.snowballarena.parkour_checkpoint": "回到大厅跑酷存档点",
+  "item.snowballarena.infinite_snowball": "§b§l雪球铲",
+  "item.snowballarena.mystery_firework": "§c神秘冲天烟花",
+  "item.snowballarena.giant_tnt": "§4TNT",
+  "item.snowballarena.arena_ender_pearl": "§5空间末影珍珠",
+  "item.snowballarena.sky_totem": "§6苍穹不死图腾",
+  "item.snowballarena.explosive_snowball_buff": "§e爆破雪球核心",
+  "item.snowballarena.sky_ladder": "§6天梯",
+  "item.snowballarena.charge_snowball": "§b蓄力雪暴",
+  "item.snowballarena.arena_elytra": "§d鞘翼",
+  "item.snowballarena.host_start_item": "§a§l开始游戏 §7(房主右键)",
+  "item.snowballarena.host_map_selector": "§b§l切换地图 §7(房主右键)",
+  "item.snowballarena.arena_handbook": "§b§l道具图鉴手册",
+  "item.snowballarena.mystery_drop_icon": "§e神秘空投问号",
+  "entity.snowballarena.arena_snowball": "竞技场雪球",
+  "entity.snowballarena.giant_tnt": "TNT",
+  "entity.snowballarena.arena_ender_pearl": "竞技场末影珍珠",
+  "entity.snowballarena.air_drop": "神秘补给箱"
+}

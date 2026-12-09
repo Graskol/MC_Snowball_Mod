@@ -1,0 +1,22 @@
+{
+  "itemGroup.snowballarena": "Snowball Sky Arena",
+  "key.categories.snowballarena": "Snowball Sky Arena",
+  "key.snowballarena.parkour_checkpoint": "Return to Lobby Parkour Checkpoint",
+  "item.snowballarena.infinite_snowball": "§b§lSnowball Shovel",
+  "item.snowballarena.mystery_firework": "§cMystery Sky Firework",
+  "item.snowballarena.giant_tnt": "§4TNT",
+  "item.snowballarena.arena_ender_pearl": "§5Arena Ender Pearl",
+  "item.snowballarena.sky_totem": "§6Sky Totem of Undying",
+  "item.snowballarena.explosive_snowball_buff": "§eExplosive Snowball Core",
+  "item.snowballarena.sky_ladder": "§6Sky Ladder",
+  "item.snowballarena.charge_snowball": "§bCharged Avalanche",
+  "item.snowballarena.arena_elytra": "§dElytra",
+  "item.snowballarena.host_start_item": "§a§lStart Match §7(Host Right-Click)",
+  "item.snowballarena.host_map_selector": "§b§lCycle Arena Map §7(Host Right-Click)",
+  "item.snowballarena.arena_handbook": "§b§lArena Power-Up Handbook",
+  "item.snowballarena.mystery_drop_icon": "§eMystery Supply Icon",
+  "entity.snowballarena.arena_snowball": "Arena Snowball",
+  "entity.snowballarena.giant_tnt": "TNT",
+  "entity.snowballarena.arena_ender_pearl": "Arena Ender Pearl",
+  "entity.snowballarena.air_drop": "Mystery Supply Crate"
+}
