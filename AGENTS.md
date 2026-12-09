@@ -70,5 +70,5 @@
 
 - **版本格式**：`v1.N.X [alphabet]`（完整记录与代号表见根目录 [`CHANGELOG.md`](CHANGELOG.md)）。
   - **`1.N.X`（纯数字）**：`N` 为新增小游戏里程碑数（`0`=仅雪球，`1`=含第 2 个小游戏如躲猫猫，以此类推）；`X` 为**全局单调递增发布序号**（`0→1→2→3...`，永不回退）。`gradle.properties` 的 `mod_version`、构建产物 `snowballarena-1.N.X.jar` 与 Git Tag `v1.N.X` 均只用纯数字，确保 Forge / 启动器 / GitHub 排序一致。
-  - **`[alphabet]`（模块代号）**：写在 GitHub Release 标题与 `CHANGELOG.md` 标题中，完整列出本次改动模块并用 `+` 连接（例如 `v1.1.4 [sb+hs]`）；当前代号：`sb`（雪球）、`hs`（躲猫猫）、`core`（公共大厅/联机框架），新增小游戏时同步追加到 `CHANGELOG.md` 代号表。
+  - **`[alphabet]`（模块代号）**：写在 GitHub Release 标题与 `CHANGELOG.md` 标题中，完整列出本次改动模块并用 `+` 连接（例如 `v1.1.4 [sb+hs]`）；当前代号：`sb`（雪球）、`hs`（躲猫猫）、`lb`（大厅）、`cnc`（联机网络）、`core`（公共玩法底座），新增小游戏时同步追加到 `CHANGELOG.md` 代号表。
 - **发版联动步骤**：修改 `gradle.properties` 中 `mod_version` -> 更新 `CHANGELOG.md` -> 执行 `gradlew.bat test build --console=plain` -> 提交并推送 -> 通过 `gh release create v1.N.X build\libs\snowballarena-1.N.X.jar --title "v1.N.X [alphabet] ..."` 上传混淆 JAR 到 Release（使用 `--notes-file` 传入 UTF-8 说明，避免 PowerShell 5.1 编码乱码）。
