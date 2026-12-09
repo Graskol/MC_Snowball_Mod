@@ -7,7 +7,7 @@
 ## 1. 项目与构建环境（Windows PowerShell 5.1）
 
 - **基础版本**：Minecraft `1.20.2` · Forge `48.1.0` · Mojang `official` 映射 · `Java 17`。
-- **Mod 元数据**：`mod_id=snowballarena`，主类 `com.snowballarena.SnowballArenaMod`，默认发布产物为经过混淆重映射的 `build\libs\snowballarena-1.0.0.jar`。
+- **Mod 元数据**：`mod_id=snowballarena`，主类 `com.snowballarena.SnowballArenaMod`，默认发布产物为经过混淆重映射的 `build\libs\snowballarena-<version>.jar`（当前 `1.0.0`）。
 - **JDK 17 路径**：`C:\Users\17610\AppData\Local\Programs\jdk-17`（执行 Gradle 时必须显式注入 `JAVA_HOME`）。
 - **PowerShell 5.1 语法约束**：禁止使用 `&&` 或 `||` 串联命令，改用 `;`；禁止使用 `Select-String -Path "src\**\*.java"`，递归搜索必须先 `Get-ChildItem -Path src -Recurse -Filter *.java | Select-String`。
 - **标准构建与验证命令**（需在沙盒外运行以访问 Gradle 缓存与 JDK）：
@@ -43,7 +43,7 @@
    - 禁止在公共或服务端类（`ModNetwork`、`ArenaGameManager`、`world/*`、`item/*`、`entity/*`、`command/*`）中导入 `net.minecraft.client.*` 或使用 `@OnlyIn`。
    - 除非用户明确批准，保持 **零 Mixin**、**零 AccessTransformer**，不额外引入会破坏联机兼容性的侵入式修改。
 6. **联机交付规范**：
-   - 每次改动涉及网络、玩法或注册表时，必须明确提醒**房主与所有联机同学全部替换为同一份新构建的 `build\libs\snowballarena-1.0.0.jar`**。
+   - 每次改动涉及网络、玩法或注册表时，必须明确提醒**房主与所有联机同学全部替换为同一份新构建的 `build\libs\snowballarena-<version>.jar`**。
 
 ---
 
@@ -63,3 +63,12 @@
 
 - 当前游戏逻辑集中在 `ArenaGameManager` 中，准备新增第二个小游戏前，应先新开一个对话把“公共大厅/阶段机/断连宽限/区块引擎/HUD 框架”与“空岛雪球具体规则”拆离（接入 `MinigameMode` 接口），确保现有雪球零退化。
 - 之后每新增一个独立小游戏或大型玩法系统，建议单独开启一个新对话聚焦完成：设计隔离与包协议 -> 实现玩法 -> 补充 `MapAndMathVerificationTest` 单元测试 -> `test build` 验证 -> 同步 JAR 联机实测。
+
+---
+
+## 5. 版本号、更新日志与 GitHub Release 规范
+
+- **版本格式**：`v1.N.X [alphabet]`（完整记录与代号表见根目录 [`CHANGELOG.md`](CHANGELOG.md)）。
+  - **`1.N.X`（纯数字）**：`N` 为新增小游戏里程碑数（`0`=仅雪球，`1`=含第 2 个小游戏如躲猫猫，以此类推）；`X` 为**全局单调递增发布序号**（`0→1→2→3...`，永不回退）。`gradle.properties` 的 `mod_version`、构建产物 `snowballarena-1.N.X.jar` 与 Git Tag `v1.N.X` 均只用纯数字，确保 Forge / 启动器 / GitHub 排序一致。
+  - **`[alphabet]`（模块代号）**：写在 GitHub Release 标题与 `CHANGELOG.md` 标题中，完整列出本次改动模块并用 `+` 连接（例如 `v1.1.4 [sb+hs]`）；当前代号：`sb`（雪球）、`hs`（躲猫猫）、`core`（公共大厅/联机框架），新增小游戏时同步追加到 `CHANGELOG.md` 代号表。
+- **发版联动步骤**：修改 `gradle.properties` 中 `mod_version` -> 更新 `CHANGELOG.md` -> 执行 `gradlew.bat test build --console=plain` -> 提交并推送 -> 通过 `gh release create v1.N.X build\libs\snowballarena-1.N.X.jar --title "v1.N.X [alphabet] ..."` 上传混淆 JAR 到 Release（使用 `--notes-file` 传入 UTF-8 说明，避免 PowerShell 5.1 编码乱码）。

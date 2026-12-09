@@ -186,7 +186,7 @@
    - 继续严守逐玩家发包、`writeUtf` 限长、登录态/断连判断、`ClientPlayerNetworkEvent.LoggingOut` 状态清理。
 5. **补齐测试并全量验收**：
    - 在 `MapAndMathVerificationTest` 添加新地图坐标/安全校验、核心数值逻辑测试及新网络包往返断言（`buf.readableBytes() == 0`）；
-   - 跑通 `gradlew.bat test build --console=plain`，并将新 `build/libs/snowballarena-1.0.0.jar` 分发给所有联机同学验证。
+   - 跑通 `gradlew.bat test build --console=plain`，并将新 `build/libs/snowballarena-<version>.jar`（`gradle.properties` 中 `mod_version` 按 `1.N.X` 同步递增）分发给所有联机同学验证。
 
 ---
 
@@ -196,5 +196,6 @@
 - [ ] 全仓搜索 `PacketDistributor.DIMENSION` 与 `PacketDistributor.ALL`，确认返回结果为空。
 - [ ] 确认未在公共/服务端包引入 `net.minecraft.client.*`。
 - [ ] 确认 `ModNetwork.PROTOCOL_VERSION` 在线协议有变更时已递增且新旧 JAR 不会混用。
-- [ ] 确认分发给房主和所有同学的是本次最新构建并经 `reobfJar` 处理的 `build/libs/snowballarena-1.0.0.jar`。
+- [ ] 确认分发给房主和所有同学的是本次最新构建并经 `reobfJar` 处理的 `build/libs/snowballarena-<version>.jar`（`gradle.properties` 中 `mod_version` 按 `1.N.X` 同步递增）。
+- [ ] 按 `v1.N.X [alphabet]` 规范更新 [`CHANGELOG.md`](CHANGELOG.md) 与 `gradle.properties` 的 `mod_version`，并将混淆 JAR 上传至对应 GitHub Release。
 - [ ] 在重大版本节点保留干净的 Git 提交或 JAR 备份，方便回退比对。
